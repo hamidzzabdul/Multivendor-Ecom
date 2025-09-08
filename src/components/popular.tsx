@@ -1,37 +1,19 @@
 import { Products } from "@/lib/data";
-import { truncate } from "@/lib/utils";
-import Image from "next/image";
+
+import SingleProduct from "./SingleProduct";
 const Popular = () => {
   return (
-    <div className="mt-10">
+    <div className="mt-20">
       <h2 className="text-2xl font-semibold">Popular Products</h2>
       <div className="grid sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 pt-6 gap-8">
         {Products.map((product) => (
-          <div
-            className="flex flex-col w-full md:h-[300px] p-2 cursor-pointer"
+          <SingleProduct
             key={product.id}
-          >
-            <div className="w-full h-[70%] bg-gray-100 flex items-center rounded-xl  justify-center group">
-              <Image
-                src={product.image}
-                alt="shoes"
-                // width={150}
-                // height={150}
-                className="object-contain w-[90%] hover:scale-110 transition-transform duration-300"
-              />
-            </div>
-            <div className="pt-2 w-full flex flex-col gap-1">
-              <h3 className="text-sm font-semibold">{product.name}</h3>
-              <p className="text-xs">{truncate(product.description, 25)}</p>
-
-              <div className="flex items-center justify-between pt-2">
-                <p className="font-semibold">${product.price}</p>
-                <button className="border border-gray-200  px-4 py-1 rounded-full text-xs">
-                  buy now
-                </button>
-              </div>
-            </div>
-          </div>
+            image={product.image}
+            name={product.name}
+            description={product.description}
+            price={product.price}
+          />
         ))}
       </div>
       <div className="w-full p-3 flex items-center justify-center mt-5">

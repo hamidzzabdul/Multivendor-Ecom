@@ -16,7 +16,7 @@ const NavBar = () => {
             Home
           </Link>
           <Link
-            href={"/"}
+            href={"/shop"}
             className="text-base font-semibold text-gray-600 hover:text-orange-00 transition duration-300"
           >
             Shop
